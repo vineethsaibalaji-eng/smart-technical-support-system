@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Support | AI Technical Helpdesk</title>
+<style>
+:root{--navy:#142b4a;--blue:#2563eb;--pale:#eef4ff;--ink:#172338;--muted:#64748b;--line:#e5eaf2;--bg:#f5f7fb;--green:#16845b;--amber:#b7791f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.shell{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:#fff;padding:25px 17px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;gap:11px;align-items:center;padding:0 9px 30px}.brandmark{width:39px;height:39px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:21px;font-weight:800}.brand strong{display:block;font-size:16px}.brand small{color:#b9c8dc;font-size:11px}
+.navlabel{color:#91a7c3;text-transform:uppercase;letter-spacing:1.2px;font-size:10px;padding:12px 11px 7px}.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;color:#d8e2f0;margin:2px 0;text-align:left;background:transparent;width:100%;font-size:13px}.nav:hover,.nav.active{background:#284568;color:#fff}.nav .ico{width:18px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;border-top:1px solid #34506f;padding:17px 8px 0;color:#b9c8dc;font-size:12px}
+.main{flex:1;min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.crumb{color:var(--muted);font-size:13px}.profile{display:flex;align-items:center;gap:10px;font-size:13px}.avatar{width:34px;height:34px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-weight:700}
+.content{max-width:1240px;padding:30px 34px 50px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:24px}.eyebrow{color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}.pagehead h1{font-size:27px;margin:4px 0 5px;letter-spacing:-.7px}.sub{color:var(--muted);margin:0;font-size:13px}.primary{background:var(--blue);color:white;padding:11px 16px;border-radius:8px;font-weight:600;font-size:13px;box-shadow:0 4px 10px #2563eb22}.primary:hover{background:#1d4ed8}.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:8px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px 18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:31px;height:31px;border-radius:9px;background:var(--pale);display:grid;place-items:center}.stat strong{display:block;font-size:27px;margin:9px 0 1px}.stat small{color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel h2{font-size:15px;margin:0}.muted{color:var(--muted);font-size:12px}.ticket-table{width:100%;border-collapse:collapse;font-size:12px}.ticket-table th{text-align:left;color:var(--muted);font-weight:600;background:#f8fafc;padding:11px 9px}.ticket-table td{padding:13px 9px;border-top:1px solid var(--line)}.ticket-table tr:hover td{background:#fbfdff}.ticketid{color:var(--blue);font-weight:700}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#f1f5f9;color:#475569}.pill.high,.pill.critical{background:#fff0ed;color:#c2410c}.pill.medium{background:#fff7e6;color:#a16207}.pill.low{background:#eaf8f1;color:#16845b}.pill.open{background:#eff6ff;color:#1d4ed8}.pill.resolved{background:#eaf8f1;color:#16845b}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{background:#f8faff;border:1px solid #e3ebfa;border-radius:10px;text-align:left;padding:14px;color:var(--ink)}.quick button:hover{border-color:#9dbaf7;background:#f1f6ff}.quick b{display:block;font-size:12px;margin:6px 0 2px}.quick span{font-size:20px}.quick small{font-size:10px;color:var(--muted)}
+.activity{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.activity:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:6px;flex-shrink:0}.activity b{font-size:12px}.activity p{font-size:11px;color:var(--muted);margin:2px 0}
+.view{display:none}.view.active{display:block}.chatbox{height:340px;overflow:auto;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}.bubble{max-width:82%;padding:11px 13px;border-radius:12px;margin:8px 0;font-size:13px}.bot{background:#fff;border:1px solid var(--line);border-top-left-radius:3px}.user{background:#e8f0ff;margin-left:auto;border-top-right-radius:3px}.chatrow{display:flex;gap:8px}.chatrow input{flex:1;border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:600}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:11px;background:#fff;outline:none}.field textarea{min-height:110px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7aa4f8;box-shadow:0 0 0 3px #dbeafe}.formactions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.empty{padding:30px;text-align:center;color:var(--muted)}
+.toast{position:fixed;right:22px;bottom:22px;background:#142b4a;color:white;padding:13px 17px;border-radius:9px;box-shadow:0 8px 24px #0f172a30;display:none;font-size:13px;z-index:5}.toast.show{display:block}
+@media(max-width:900px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.content{padding:24px 20px}}
+@media(max-width:620px){.shell{display:block}.sidebar{width:100%;padding:12px;display:block}.brand{padding:0 7px 10px}.navlabel,.sidebottom{display:none}.navwrap{display:flex;overflow:auto;gap:4px}.nav{white-space:nowrap;width:auto;padding:9px}.topbar{height:55px;padding:0 17px}.content{padding:22px 14px}.pagehead{display:block}.pagehead .primary{margin-top:15px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.ticket-table{min-width:580px}.tablewrap{overflow:auto}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">✦</div><div><strong>Smart Support</strong><small>AI TECHNICAL HELPDESK</small></div></div>
+  <div class="navlabel">Workspace</div>
+  <div class="navwrap">
+    <button class="nav active" data-view="dashboard"><span class="ico">▦</span> Dashboard</button>
+    <button class="nav" data-view="chat"><span class="ico">✧</span> AI Assistant</button>
+    <button class="nav" data-view="tickets"><span class="ico">▤</span> My Tickets</button>
+    <button class="nav" data-view="newticket"><span class="ico">＋</span> Submit a Ticket</button>
+    <button class="nav" data-view="knowledge"><span class="ico">▧</span> Knowledge Base</button>
+  </div>
+  <div class="sidebottom">Smart Technical Support System<br>Using AI and Automation<br><span style="opacity:.7">Project demonstration · 2026–2027</span></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<b id="crumbtitle">Dashboard</b></div><div class="profile"><span>Welcome back</span><div class="avatar">VS</div><b>Vineeth Sai</b></div></header>
+  <div class="content">
+    <section class="view active" id="dashboard">
+      <div class="pagehead"><div><div class="eyebrow">Overview</div><h1>Good evening, Vineeth 👋</h1><p class="sub">Here’s what’s happening with your technical support requests.</p></div><button class="primary" onclick="showView('newticket')">＋ Create new ticket</button></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-top">Total tickets <span class="stat-icon">▤</span></div><strong id="totalCount">12</strong><small>All support requests</small></div>
+        <div class="stat"><div class="stat-top">Open tickets <span class="stat-icon">◷</span></div><strong id="openCount">4</strong><small>Awaiting support</small></div>
+        <div class="stat"><div class="stat-top">In progress <span class="stat-icon">⚙</span></div><strong>3</strong><small>Being investigated</small></div>
+        <div class="stat"><div class="stat-top">Resolved <span class="stat-icon">✓</span></div><strong>5</strong><small>Successfully completed</small></div>
+      </div>
+      <div class="grid">
+        <div class="panel"><div class="panelhead"><h2>Recent support tickets</h2><button class="secondary" onclick="showView('tickets')">View all</button></div><div class="tablewrap"><table class="ticket-table"><thead><tr><th>Ticket ID</th><th>Issue</th><th>Priority</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+        <div>
+          <div class="panel"><div class="panelhead"><h2>Quick actions</h2><span class="muted">Get help faster</span></div><div class="quick">
+            <button onclick="showView('chat')"><span>✧</span><b>Ask AI assistant</b><small>Find instant guidance</small></button>
+            <button onclick="showView('newticket')"><span>＋</span><b>Raise a ticket</b><small>Contact support</small></button>
+            <button onclick="showView('tickets')"><span>◷</span><b>Track a request</b><small>Check ticket status</small></button>
+            <button onclick="showView('knowledge')"><span>▧</span><b>Browse solutions</b><small>Explore help articles</small></button>
+          </div></div>
+          <div class="panel"><div class="panelhead"><h2>Recent activity</h2><span class="muted">Latest updates</span></div>
+            <div class="activity"><span class="dot"></span><div><b>Ticket #TK-1042 updated</b><p>Your Wi-Fi issue is now In Progress · 20 min ago</p></div></div>
+            <div class="activity"><span class="dot" style="background:#16a36a"></span><div><b>Ticket #TK-1038 resolved</b><p>Password reset completed · Yesterday</p></div></div>
+            <div class="activity"><span class="dot" style="background:#d69b2d"></span><div><b>New knowledge article</b><p>Basic network troubleshooting · 2 days ago</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="chat">
+      <div class="pagehead"><div><div class="eyebrow">AI-powered assistance</div><h1>AI Support Assistant</h1><p class="sub">Describe your technical issue in everyday language to get a suggested next step.</p></div></div>
+      <div class="panel"><div class="chatbox" id="chatbox"><div class="bubble bot">Hello Vineeth! I'm your technical support assistant. What can I help you with today?<br><br>You can ask about Wi-Fi, software crashes, login problems, hardware, or databases.</div></div>
+        <div class="chatrow"><input id="chatInput" placeholder="E.g. My Wi-Fi is not connecting..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" onclick="sendChat()">Send&nbsp; ➤</button></div>
+        <p class="muted" style="margin:10px 2px 0">Demo assistant: suggestions are based on sample rules and are not connected to a live AI service.</p>
+      </div>
+    </section>
+    <section class="view" id="tickets">
+      <div class="pagehead"><div><div class="eyebrow">Request management</div><h1>My Support Tickets</h1><p class="sub">Review and track your submitted technical support requests.</p></div><button class="primary" onclick="showView('newticket')">＋ New ticket</button></div>
+      <div class="panel"><div class="panelhead"><h2>All tickets</h2><span class="muted" id="ticketCountLabel">12 requests</span></div><div class="tablewrap"><table class="ticket-table"><thead><tr><th>Ticket ID</th><th>Issue</th><th>Category</th><th>Priority</th><th>Status</th><th>Date</th></tr></thead><tbody id="allRows"></tbody></table></div></div>
+    </section>
+    <section class="view" id="newticket">
+      <div class="pagehead"><div><div class="eyebrow">We're here to help</div><h1>Submit a Support Ticket</h1><p class="sub">Tell us what’s wrong. The support team can review your request.</p></div></div>
+      <div class="panel"><form id="ticketForm"><div class="formgrid">
+        <div class="field"><label for="subject">Issue title</label><input id="subject" required placeholder="Briefly describe the issue"></div>
+        <div class="field"><label for="category">Category</label><select id="category"><option>Network</option><option>Software</option><option>Hardware</option><option>Account/Login</option><option>Security</option><option>Application</option><option>Database</option><option>Other</option></select></div>
+        <div class="field"><label for="priority">Priority</label><select id="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div>
+        <div class="field"><label for="email">Contact email</label><input id="email" type="email" placeholder="you@example.com"></div>
+        <div class="field full"><label for="description">Describe the problem</label><textarea id="description" required placeholder="What happened? When did it start? What have you tried so far?"></textarea></div>
+      </div><div class="formactions"><button type="button" class="secondary" onclick="showView('dashboard')">Cancel</button><button class="primary" type="submit">Submit ticket →</button></div></form></div>
+    </section>
+    <section class="view" id="knowledge">
+      <div class="pagehead"><div><div class="eyebrow">Self-service support</div><h1>Knowledge Base</h1><p class="sub">Quick troubleshooting guides for common technical problems.</p></div></div>
+      <div class="panel"><div class="field"><label for="kbSearch">Search help articles</label><input id="kbSearch" placeholder="Search Wi-Fi, password, software..." oninput="filterArticles()"></div></div>
+      <div id="articles" class="grid">
+        <div class="panel article"><div class="eyebrow">Network</div><h2>Wi-Fi connection problems</h2><p class="muted">Check that Wi-Fi is enabled, confirm airplane mode is off, restart your router or reconnect to the network. If the issue continues, record the error message and raise a ticket.</p></div>
+        <div class="panel article"><div class="eyebrow">Account / Login</div><h2>Unable to access your account</h2><p class="muted">Check your username and keyboard settings. Use the approved password-reset process. Never share your password with support staff.</p></div>
+        <div class="panel article"><div class="eyebrow">Software</div><h2>Application keeps crashing</h2><p class="muted">Save your work if possible, restart the application, check for updates, and note any error message. If it continues, submit a support ticket.</p></div>
+        <div class="panel article"><div class="eyebrow">Hardware</div><h2>Keyboard is not responding</h2><p class="muted">Check the cable or wireless connection, try another USB port, and restart the device. If the keyboard still does not respond, contact support.</p></div>
+        <div class="panel article"><div class="eyebrow">Database</div><h2>Database connection failed</h2><p class="muted">Check network access and connection settings. Capture the exact error message and contact the database administrator if the problem persists.</p></div>
+        <div class="panel article"><div class="eyebrow">Security</div><h2>Report a suspicious message</h2><p class="muted">Do not click links or download attachments. Report the message through your organisation’s approved security channel.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let tickets=[
+{id:'TK-1042',issue:'Wi-Fi connection keeps dropping',category:'Network',priority:'High',status:'In Progress',date:'07 Dec 2026'},
+{id:'TK-1041',issue:'Unable to install required software',category:'Software',priority:'Medium',status:'Open',date:'06 Dec 2026'},
+{id:'TK-1038',issue:'Password reset request',category:'Account/Login',priority:'Low',status:'Resolved',date:'05 Dec 2026'},
+{id:'TK-1035',issue:'Keyboard not responding',category:'Hardware',priority:'Medium',status:'Assigned',date:'03 Dec 2026'}
+];
+const titles={dashboard:'Dashboard',chat:'AI Assistant',tickets:'My Tickets',newticket:'Submit a Ticket',knowledge:'Knowledge Base'};
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===id));document.getElementById('crumbtitle').textContent=titles[id];if(id==='tickets'||id==='dashboard')renderTickets();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>showView(n.dataset.view)));
+function pill(s){let c=s.toLowerCase().replace(' ','');return `<span class="pill ${c}">${s}</span>`}
+function renderTickets(){
+const rows=tickets.map(t=>`<tr><td class="ticketid">#${t.id}</td><td>${t.issue}</td><td>${t.category}</td><td>${pill(t.priority)}</td><td>${pill(t.status)}</td><td>${t.date}</td></tr>`).join('');
+document.getElementById('allRows').innerHTML=rows;document.getElementById('recentRows').innerHTML=tickets.slice(0,4).map(t=>`<tr><td class="ticketid">#${t.id}</td><td>${t.issue}</td><td>${pill(t.priority)}</td><td>${pill(t.status)}</td></tr>`).join('');
+document.getElementById('ticketCountLabel').textContent=tickets.length+' requests';document.getElementById('totalCount').textContent=12+tickets.length-4;document.getElementById('openCount').textContent=4+tickets.filter(t=>t.status==='Open').length-1;
+}
+function notify(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3000)}
+document.getElementById('ticketForm').addEventListener('submit',e=>{e.preventDefault();let id='TK-'+(1043+tickets.length-4);tickets.unshift({id,issue:document.getElementById('subject').value,category:document.getElementById('category').value,priority:document.getElementById('priority').value,status:'Open',date:'07 Dec 2026'});e.target.reset();renderTickets();notify('Ticket #'+id+' created successfully (demo).');showView('tickets')});
+function sendChat(){let input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;let box=document.getElementById('chatbox');box.insertAdjacentHTML('beforeend',`<div class="bubble user">${escapeHtml(q)}</div>`);input.value='';let s=q.toLowerCase(),answer='I could not find a matching quick guide. I recommend submitting a support ticket so a support agent can investigate.';if(/wi.?fi|network|internet|connection/.test(s))answer='Try turning Wi-Fi off and on, checking that airplane mode is disabled, and reconnecting to the correct network. Restart your router if you have access to it. If the problem continues, create a Network support ticket.';else if(/password|login|account|sign in/.test(s))answer='Check that your username is correct and Caps Lock is off. Use your organisation’s approved password-reset process. If you remain locked out, create an Account/Login ticket.';else if(/crash|software|application|app/.test(s))answer='Save any available work, restart the application, and check whether an update is available. Note any error message. If it keeps crashing, submit a Software ticket.';else if(/keyboard|mouse|hardware|screen/.test(s))answer='Check the device connection and power, try another port if appropriate, and restart the computer. If the hardware still does not respond, submit a Hardware ticket.';else if(/database|sql/.test(s))answer='Check that you are connected to the correct network and that the database service is available. Record the exact error message and escalate to the database support team.';setTimeout(()=>{box.insertAdjacentHTML('beforeend',`<div class="bubble bot">${answer}</div>`);box.scrollTop=box.scrollHeight},350);box.scrollTop=box.scrollHeight}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function filterArticles(){let q=document.getElementById('kbSearch').value.toLowerCase();document.querySelectorAll('.article').forEach(a=>a.style.display=a.innerText.toLowerCase().includes(q)?'block':'none')}
+renderTickets();
+</script>
+</body>
+</html>
